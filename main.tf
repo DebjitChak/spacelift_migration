@@ -36,13 +36,13 @@ resource "aws_subnet" "public_subnet" {
   }
 }
 
-# # Create an Internet Gateway
-# resource "aws_internet_gateway" "igw" {
-#   vpc_id = aws_vpc.main.id
-#   tags = {
-#     Name = "example-igw"
-#   }
-# }
+# Create an Internet Gateway
+resource "aws_internet_gateway" "igw" {
+  vpc_id = aws_vpc.main.id
+  tags = {
+    Name = var.object.igw_name
+  }
+}
 
 # Create a route table and a default route
 resource "aws_route_table" "public_rt" {

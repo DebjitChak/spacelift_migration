@@ -11,6 +11,7 @@ variable "object" {
         vpc_name    = "test-vpc-2"
         sg_name     = "test-sg-2"
         rt_name     = "test-rt-2"
+        igw_name    = "test-igw-2"
     }
   
 }
