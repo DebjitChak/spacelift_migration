@@ -32,17 +32,17 @@ resource "aws_subnet" "public_subnet" {
   map_public_ip_on_launch = true
   availability_zone       = "us-east-1a"
   tags = {
-    Name = "example-subnet"
+    Name = var.object.subnet_name
   }
 }
 
-# Create an Internet Gateway
-resource "aws_internet_gateway" "igw" {
-  vpc_id = aws_vpc.main.id
-  tags = {
-    Name = "example-igw"
-  }
-}
+# # Create an Internet Gateway
+# resource "aws_internet_gateway" "igw" {
+#   vpc_id = aws_vpc.main.id
+#   tags = {
+#     Name = "example-igw"
+#   }
+# }
 
 # Create a route table and a default route
 resource "aws_route_table" "public_rt" {
@@ -52,7 +52,7 @@ resource "aws_route_table" "public_rt" {
     gateway_id = aws_internet_gateway.igw.id
   }
   tags = {
-    Name = "example-public-rt"
+    Name = var.object.rt_name
   }
 }
 
@@ -64,7 +64,7 @@ resource "aws_route_table_association" "public_assoc" {
 
 # Create a security group allowing SSH and HTTP
 resource "aws_security_group" "web_sg" {
-  name        = "example-sg"
+  name        = var.object.sg_name
   description = "Allow SSH and HTTP"
   vpc_id      = aws_vpc.main.id
 
@@ -93,7 +93,7 @@ resource "aws_security_group" "web_sg" {
   }
 
   tags = {
-    Name = "example-sg"
+    Name = var.object.sg_name
   }
 }
 

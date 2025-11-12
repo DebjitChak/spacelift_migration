@@ -3,10 +3,14 @@ variable "object" {
     type = object({
         vpc_name    = string
         subnet_name     = string
+        sg_name     = string
+        rt_name     = string
     })
     default = {
-        subnet_name = "test-subnet-1"
-        vpc_name    = "test-vpc-1"
+        subnet_name = "test-subnet-2"
+        vpc_name    = "test-vpc-2"
+        sg_name     = "test-sg-2"
+        rt_name     = "test-rt-2"
     }
   
 }
